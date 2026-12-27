@@ -7,6 +7,8 @@ import me.sfiguz7.netherenough.implementation.items.machines.Alembic;
 import me.sfiguz7.netherenough.lists.NEItems;
 import me.sfiguz7.netherenough.lists.NERecipeType;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 
@@ -18,7 +20,8 @@ public class Powder extends SlimefunItem implements NotPlaceable {
 
     @Override
     public void preRegister() {
-        Enchantment glow = Enchantment.ARROW_INFINITE;
+        // Look the enchantment up by key: the legacy Enchantment constants were removed in newer server versions
+        Enchantment glow = Registry.ENCHANTMENT.get(NamespacedKey.minecraft("infinity"));
         NEItems.IGNIS.addUnsafeEnchantment(glow, 1);
         NEItems.AQUA.addUnsafeEnchantment(glow, 1);
         NEItems.TERRA.addUnsafeEnchantment(glow, 1);
